@@ -17,25 +17,13 @@
 
 <br>
 
-<table>
-  <tr>
-    <td width="64%" valign="middle">
-      <p>
-        I'm Yugendhra, an IT graduate from Chennai. I build backend systems and like
-        figuring out how things work under the hood.
-      </p>
-      <p>These days I'm building projects and contributing to open source.</p>
-    </td>
-    <td width="36%" align="center" valign="middle">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/astronaut-dark.svg">
-        <img alt="An astronaut wearing a straw hat, floating and waving." src="assets/astronaut-light.svg" width="240">
-      </picture>
-    </td>
-  </tr>
-</table>
+<img align="right" alt="Illustrated portrait of Yugendhra." src="assets/character.svg" width="144">
 
-<br>
+I'm Yugendhra, an IT graduate from Chennai. I build backend systems and like figuring out how things work under the hood.
+
+These days I'm building projects and contributing to open source.
+
+<br clear="all">
 
 <h3><samp>things I built</samp></h3>
 

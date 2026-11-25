@@ -2,8 +2,8 @@
 //   node scripts/build-svgs.mjs
 // Everything is plain SVG + SMIL (no JS), so it animates inside GitHub's <img> sandbox.
 
-import { writeFileSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), "..", "assets");
@@ -332,3 +332,25 @@ for (const name of Object.keys(THEMES)) {
   writeFileSync(join(OUT, `quote-${name}.svg`), quote(name));
 }
 console.log("wrote", OUT);
+
+// Pass the portfolio checkout to regenerate the character from its illustration layers.
+if (process.argv[2]) {
+  const art = resolve(process.argv[2], "public/assets");
+  function imageURI(path, mime) {
+    return `data:image/${mime};base64,${readFileSync(join(art, path)).toString("base64")}`;
+  }
+
+  function layer(file) {
+    return `<image width="512" height="512" xlink:href="${imageURI("images/character/" + file + ".png", "png")}"/>`;
+  }
+
+  function portrait() {
+    return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="116 97 270 270" width="160" height="160" role="img" aria-label="Illustrated portrait of Yugendhra.">
+    <rect x="117" y="98" width="268" height="268" rx="28" fill="none" stroke="#808894" stroke-opacity=".4" stroke-width="1.8"/>
+    ${layer("body")}${layer("head")}${layer("eyebrow")}
+    ${layer("mouth-normal")}${layer("pupil")}${layer("eyelid")}${layer("hair")}
+  </svg>`;
+  }
+
+  writeFileSync(join(OUT, "character.svg"), portrait());
+}
