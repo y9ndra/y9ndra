@@ -345,12 +345,39 @@ if (process.argv[2]) {
   }
 
   function portrait() {
-    return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="116 97 270 270" width="160" height="160" role="img" aria-label="Illustrated portrait of Yugendhra.">
-    <rect x="117" y="98" width="268" height="268" rx="28" fill="none" stroke="#808894" stroke-opacity=".4" stroke-width="1.8"/>
-    ${layer("body")}${layer("head")}${layer("eyebrow")}
-    ${layer("mouth-normal")}${layer("pupil")}${layer("eyelid")}${layer("hair")}
-  </svg>`;
-  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="116 97 270 270" width="160" height="160" role="img" aria-label="Illustrated portrait of Yugendhra.">
+  <style>
+    .blink-cover { transform-box: fill-box; transform-origin: 50% 40%; transform: scaleY(0); }
+    .upper-lid { --open: translateY(0); --closed: translateY(4px); }
+    .blink-cover { --open: scaleY(0); --closed: scaleY(1); }
+    @media (prefers-reduced-motion: no-preference) {
+      .blink-cover, .upper-lid { animation: blink 13s ease-in-out infinite; }
+      @keyframes blink {
+        0%, 24%, 26%, 59%, 61%, 94%, 96%, 100% { transform: var(--open); }
+        24.85%, 25.15%, 59.85%, 60.15%, 94.85%, 95.15% { transform: var(--closed); }
+      }
+      .hand { transform-origin: 205px 343px; animation: wave 5s ease-in-out infinite; }
+      @keyframes wave {
+        0%, 36%, 100% { transform: rotate(0deg); }
+        8%, 23% { transform: rotate(-17deg); }
+        16%, 30% { transform: rotate(9deg); }
+      }
+    }
+  </style>
+  <svg x="116" y="97" width="270" height="269" viewBox="116 97 270 269" overflow="hidden">
+  <g transform="translate(0 26)">
+    ${layer("body")}
+    <g class="hand">${layer("hand")}</g>
+    ${layer("head")}${layer("eyebrow")}
+    ${layer("mouth-normal")}${layer("pupil")}
+    <image class="blink-cover" width="512" height="512" xlink:href="${imageURI("images/character/blink-cover.svg", "svg+xml")}"/>
+    <g class="upper-lid">${layer("eyelid")}</g>
+    ${layer("hair")}
+  </g>
+  </svg>
+  <rect x="117" y="98" width="268" height="268" rx="28" fill="none" stroke="#808894" stroke-opacity=".4" stroke-width="1.8"/>
+</svg>`;
+}
 
   writeFileSync(join(OUT, "character.svg"), portrait());
 }

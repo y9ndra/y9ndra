@@ -17,13 +17,22 @@
 
 <br>
 
-<img align="right" alt="Illustrated portrait of Yugendhra." src="assets/character.svg" width="144">
+<table>
+  <tr>
+    <td width="64%" valign="middle">
+      <p>
+        I'm Yugendhra, an IT graduate from Chennai. I build backend systems and like
+        figuring out how things work under the hood.
+      </p>
+      <p>These days I'm building projects and contributing to open source.</p>
+    </td>
+    <td width="36%" align="center" valign="middle">
+      <img alt="Illustrated portrait of Yugendhra." src="assets/character.svg" width="144">
+    </td>
+  </tr>
+</table>
 
-I'm Yugendhra, an IT graduate from Chennai. I build backend systems and like figuring out how things work under the hood.
-
-These days I'm building projects and contributing to open source.
-
-<br clear="all">
+<br>
 
 <h3><samp>things I built</samp></h3>
 
