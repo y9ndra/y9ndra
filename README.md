@@ -1,6 +1,8 @@
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/banner-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/banner-light-still.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img alt="Yugendhra E, full-stack engineer. A lighthouse overlooks the inlet at sunset." src="assets/banner-light.svg" width="100%">
+  <img alt="Yugendhra E, full-stack engineer. Water ripples below a lighthouse as the sun sets behind the ridge." src="assets/banner-light.svg" width="100%">
 </picture>
 
 <h3 align="center">

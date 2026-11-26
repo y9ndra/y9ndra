@@ -23,13 +23,14 @@ function postcardImage(file) {
 
 const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
 
-function banner(theme) {
+function banner(theme, animate = true) {
   const dark = theme === "dark";
   const paper = dark ? "#151b23" : "#f6f8fa";
   const ink = dark ? "#f0f6fc" : "#1f2328";
   const edge = "M0 0 H535 C524 10 527 17 511 29 L515 33 Q493 42 486 56 L489 60 Q468 74 469 85 L458 96 L463 100 Q452 116 459 124 L454 132 Q461 149 444 161 L446 166 Q428 173 431 186 Q435 195 424 206 L427 210 Q411 224 415 238 L409 245 Q412 257 399 268 L403 272 Q391 285 379 290 L382 294 Q359 308 352 319 L328 333 H0 Z";
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="333" viewBox="0 0 1000 333" role="img" aria-label="Yugendhra E, full-stack engineer. The sun sets behind the mountains.">
   <image id="scene" x="328" width="672" height="333" preserveAspectRatio="none" xlink:href="${postcardImage("sunset-still.webp")}"/>
+${animate ? `  <image class="ripples" x="328" y="141.59" width="672" height="191.41" preserveAspectRatio="none" xlink:href="${postcardImage("sunset-ripples.webp")}"/>` : ""}
   <path d="${edge}" fill="${paper}" stroke="${dark ? "#303841" : "#e1e4e7"}" stroke-width="1"/>
   <text x="36" y="160" fill="${ink}" font-family="Georgia,serif" font-style="italic" font-size="68" letter-spacing="-4">Yugendhra E</text>
   <text x="40" y="220" font-family="${MONO}" font-size="18" textLength="350.2" lengthAdjust="spacingAndGlyphs" fill="${ink}">backend-focused full-stack engineer</text>
@@ -85,6 +86,7 @@ function quote(ink) {
 
 for (const [name, theme] of Object.entries(themes)) {
   writeFileSync(join(out, `banner-${name}.svg`), banner(name));
+  writeFileSync(join(out, `banner-${name}-still.svg`), banner(name, false));
   writeFileSync(join(out, `quote-${name}.svg`), quote(theme.ink));
 }
 writeFileSync(join(out, "character.svg"), portrait());
