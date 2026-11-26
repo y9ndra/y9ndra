@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img alt="Yugendhra E. Building backends that scale." src="assets/banner-light.svg" width="100%">
+  <img alt="Yugendhra E, full-stack engineer. A lighthouse overlooks the inlet at sunset." src="assets/banner-light.svg" width="100%">
 </picture>
 
 <h3 align="center">
@@ -49,7 +49,7 @@
   </tr>
   <tr>
     <td><a href="https://github.com/y9ndra/portfolio"><b>portfolio</b></a></td>
-    <td>yugendhra.me, built from scratch. Next.js , canvas moon banner, Redis views counter.</td>
+    <td>yugendhra.me, built from scratch with Next.js, an interactive tidal inlet, and a Redis views counter.</td>
     <td align="right"><a href="https://yugendhra.me">live</a></td>
   </tr>
   <tr>
