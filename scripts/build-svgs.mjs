@@ -21,19 +21,64 @@ function postcardImage(file) {
   return `data:image/${file.split(".").pop()};base64,${bytes.toString("base64")}`;
 }
 
+const f = (n, d = 2) => Number(n.toFixed(d)).toString();
 const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
+
+const roles = [
+    "backend-focused full-stack engineer",
+    "contributing to open source",
+    "building backends that scale",
+    "still searching for the One Piece",
+  ];
+
+function typewriter(t, roles, { x, y, fontSize = 22, charW = 13.2, type = 0.07, del = 0.035, hold = 1.7, gap = 0.5 }) {
+  const events = []; // [time, roleIndex, width]
+  let time = 0.8;
+  for (let i = 0; i < roles.length; i++) {
+    const n = roles[i].length;
+    const start = time;
+    for (let k = 1; k <= n; k++) events.push([start + k * type, i, k * charW]);
+    time = start + n * type + hold;
+    for (let k = 1; k <= n; k++) events.push([time + k * del, i, (n - k) * charW]);
+    time = time + n * del + gap;
+  }
+  const cycle = time + 0.6;
+  const kt = (s) => f(Math.min(1, s / cycle), 5);
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+  let textNodes = "";
+  roles.forEach((role, i) => {
+    const mine = events.filter((e) => e[1] === i);
+    const vals = ["0", ...mine.map((e) => f(e[2]))];
+    const keys = ["0", ...mine.map((e) => kt(e[0]))];
+    textNodes += `
+    <clipPath id="tw${i}"><rect x="${x}" y="${y - fontSize}" width="0" height="${fontSize * 1.5}">
+      <animate attributeName="width" calcMode="discrete" values="${vals.join(";")}" keyTimes="${keys.join(";")}" dur="${f(cycle)}s" repeatCount="indefinite"/>
+    </rect></clipPath>
+    <text x="${x}" y="${y}" clip-path="url(#tw${i})" font-family="${MONO}" font-size="${fontSize}" fill="${t.ink}" textLength="${f(role.length * charW)}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">${esc(role)}</text>`;
+  });
+  const xs = ["0", ...events.map((e) => f(e[2]))];
+  const keys = ["0", ...events.map((e) => kt(e[0]))];
+  const cursor = `
+    <rect x="${x}" y="${y - fontSize + 2}" width="${f(charW * 0.75)}" height="${fontSize + 2}" fill="${t.ink}">
+      <animateTransform attributeName="transform" type="translate" calcMode="discrete" values="${xs.map((v) => v + " 0").join(";")}" keyTimes="${keys.join(";")}" dur="${f(cycle)}s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.1s" repeatCount="indefinite"/>
+    </rect>`;
+  return { textNodes, cursor };
+}
 
 function banner(theme, animate = true) {
   const dark = theme === "dark";
   const paper = dark ? "#151b23" : "#f6f8fa";
   const ink = dark ? "#f0f6fc" : "#1f2328";
+  const title = animate ? typewriter({ ink }, roles, { x: 40, y: 220, fontSize: 18, charW: 10.3 }) : null;
   const edge = "M0 0 H535 C524 10 527 17 511 29 L515 33 Q493 42 486 56 L489 60 Q468 74 469 85 L458 96 L463 100 Q452 116 459 124 L454 132 Q461 149 444 161 L446 166 Q428 173 431 186 Q435 195 424 206 L427 210 Q411 224 415 238 L409 245 Q412 257 399 268 L403 272 Q391 285 379 290 L382 294 Q359 308 352 319 L328 333 H0 Z";
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="333" viewBox="0 0 1000 333" role="img" aria-label="Yugendhra E, full-stack engineer. The sun sets behind the mountains.">
   <image id="scene" x="328" width="672" height="333" preserveAspectRatio="none" xlink:href="${postcardImage("sunset-still.webp")}"/>
 ${animate ? `  <image class="ripples" x="328" y="141.59" width="672" height="191.41" preserveAspectRatio="none" xlink:href="${postcardImage("sunset-ripples.webp")}"/>` : ""}
   <path d="${edge}" fill="${paper}" stroke="${dark ? "#303841" : "#e1e4e7"}" stroke-width="1"/>
   <text x="36" y="160" fill="${ink}" font-family="Georgia,serif" font-style="italic" font-size="68" letter-spacing="-4">Yugendhra E</text>
-  <text x="40" y="220" font-family="${MONO}" font-size="18" textLength="350.2" lengthAdjust="spacingAndGlyphs" fill="${ink}">backend-focused full-stack engineer</text>
+  ${title ? title.textNodes.trimStart() + title.cursor : `<text x="40" y="220" font-family="${MONO}" font-size="18" textLength="${roles[0].length * 10.3}" lengthAdjust="spacingAndGlyphs" fill="${ink}">${roles[0]}</text>`}
 </svg>`;
 }
 
