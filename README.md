@@ -56,7 +56,7 @@
   </tr>
   <tr>
     <td><a href="https://github.com/y9ndra/DSA-Grind"><b>DSA-Grind</b></a></td>
-    <td>150+ solved problems with notes, mostly C++.</td>
+    <td>200+ solved problems with notes, mostly C++.</td>
     <td align="right"></td>
   </tr>
 </table>
